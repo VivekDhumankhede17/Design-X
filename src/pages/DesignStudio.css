@@ -1,0 +1,838 @@
+/* ============================================
+   DESIGN STUDIO STYLES
+   ============================================ */
+
+.design-studio {
+  min-height: 100vh;
+  background: var(--bg-primary);
+}
+
+.studio-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-xl);
+}
+
+/* Step Indicator */
+.step-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  margin-bottom: var(--space-2xl);
+  padding: var(--space-lg) 0;
+  overflow-x: auto;
+}
+
+.step-dot-wrapper {
+  display: flex;
+  align-items: center;
+}
+
+.step-dot {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  position: relative;
+  flex-shrink: 0;
+}
+
+.step-dot.completed {
+  background: var(--accent-gold);
+  color: var(--text-dark);
+  box-shadow: 0 0 12px rgba(212, 165, 116, 0.3);
+}
+
+.step-dot.active {
+  background: var(--gradient-gold);
+  color: var(--text-dark);
+  box-shadow: 0 0 20px rgba(212, 165, 116, 0.4);
+  transform: scale(1.15);
+}
+
+.step-dot.inactive {
+  background: var(--bg-tertiary);
+  color: var(--text-muted);
+  border: 1px solid var(--border-subtle);
+}
+
+.step-dot:hover.inactive {
+  border-color: var(--border-accent);
+  color: var(--text-secondary);
+}
+
+.step-connector {
+  width: 30px;
+  height: 2px;
+  background: var(--border-subtle);
+  flex-shrink: 0;
+}
+
+.step-connector.completed {
+  background: var(--accent-gold-dark);
+}
+
+.step-label {
+  position: absolute;
+  top: 42px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.step-dot.active .step-label {
+  color: var(--accent-gold);
+}
+
+/* Step content area */
+.step-content {
+  animation: fadeIn 0.4s ease-out;
+}
+
+.step-header {
+  text-align: center;
+  margin-bottom: var(--space-2xl);
+}
+
+.step-header h2 {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  margin-bottom: var(--space-sm);
+  background: var(--gradient-gold);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.step-header p {
+  color: var(--text-secondary);
+}
+
+/* Step Navigation Buttons */
+.step-navigation {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--space-2xl);
+  padding-top: var(--space-xl);
+  border-top: 1px solid var(--border-subtle);
+}
+
+/* ---- Step 1: Body Measurements ---- */
+.measurements-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2xl);
+  align-items: start;
+}
+
+.measurement-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-lg);
+}
+
+.measurement-input {
+  position: relative;
+}
+
+.measurement-input .unit {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+/* ---- 3D Mannequin ---- */
+.mannequin-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+.mannequin-viewport {
+  width: 300px;
+  height: 450px;
+  position: relative;
+  perspective: 800px;
+  cursor: grab;
+}
+
+.mannequin-viewport:active {
+  cursor: grabbing;
+}
+
+.mannequin-body {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.1s linear;
+}
+
+/* CSS Mannequin parts */
+.mannequin-head {
+  width: 50px;
+  height: 60px;
+  background: linear-gradient(180deg, #c9a882, #b8956e);
+  border-radius: 50% 50% 45% 45%;
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  box-shadow: inset 0 -5px 15px rgba(0,0,0,0.15);
+}
+
+.mannequin-neck {
+  width: 22px;
+  height: 25px;
+  background: linear-gradient(180deg, #b8956e, #a88360);
+  position: absolute;
+  top: 65px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 5px;
+}
+
+.mannequin-torso {
+  width: 120px;
+  height: 160px;
+  background: linear-gradient(180deg, rgba(212,165,116,0.15), rgba(212,165,116,0.08));
+  border: 1px solid var(--border-accent);
+  position: absolute;
+  top: 85px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 15px 15px 10px 10px;
+  box-shadow: var(--shadow-sm);
+}
+
+.mannequin-torso-overlay {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0.6;
+}
+
+.mannequin-arm-left,
+.mannequin-arm-right {
+  width: 28px;
+  height: 140px;
+  background: linear-gradient(180deg, #c9a882, #a88360);
+  position: absolute;
+  top: 90px;
+  border-radius: 12px;
+}
+
+.mannequin-arm-left {
+  left: calc(50% - 88px);
+  transform: rotate(5deg);
+}
+
+.mannequin-arm-right {
+  right: calc(50% - 88px);
+  transform: rotate(-5deg);
+}
+
+.mannequin-leg-left,
+.mannequin-leg-right {
+  width: 35px;
+  height: 180px;
+  background: linear-gradient(180deg, rgba(212,165,116,0.1), rgba(212,165,116,0.05));
+  border: 1px solid var(--border-subtle);
+  position: absolute;
+  top: 240px;
+  border-radius: 8px 8px 12px 12px;
+}
+
+.mannequin-leg-left {
+  left: calc(50% - 42px);
+}
+
+.mannequin-leg-right {
+  right: calc(50% - 42px);
+}
+
+.mannequin-controls {
+  display: flex;
+  gap: var(--space-md);
+  align-items: center;
+}
+
+.rotation-label {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+/* ---- Step 2: Cloth Selection ---- */
+.fabric-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--space-lg);
+}
+
+.fabric-card {
+  padding: var(--space-lg);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  position: relative;
+}
+
+.fabric-card.selected {
+  border-color: var(--accent-gold);
+  box-shadow: var(--shadow-glow-strong);
+}
+
+.fabric-card.selected::after {
+  content: '✓';
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 24px;
+  height: 24px;
+  background: var(--accent-gold);
+  color: var(--text-dark);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.fabric-swatch {
+  width: 100%;
+  height: 80px;
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-md);
+  position: relative;
+  overflow: hidden;
+}
+
+.fabric-swatch::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 2px,
+    rgba(255,255,255,0.03) 2px,
+    rgba(255,255,255,0.03) 4px
+  );
+}
+
+.fabric-name {
+  font-weight: 600;
+  margin-bottom: var(--space-xs);
+}
+
+.fabric-price {
+  color: var(--accent-gold);
+  font-weight: 600;
+}
+
+.fabric-wholesaler {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.fabric-colors {
+  display: flex;
+  gap: 6px;
+  margin-top: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.color-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--border-subtle);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.color-dot:hover,
+.color-dot.selected {
+  border-color: var(--accent-gold);
+  transform: scale(1.2);
+  box-shadow: 0 0 8px rgba(212, 165, 116, 0.3);
+}
+
+/* ---- Step 3: Cutting Canvas ---- */
+.cutting-layout {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: var(--space-xl);
+}
+
+.canvas-container {
+  background: #fff;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+}
+
+.canvas-container canvas {
+  display: block;
+  width: 100%;
+  cursor: crosshair;
+}
+
+.cutting-tools {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.tool-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  transition: all var(--transition-fast);
+}
+
+.tool-btn:hover {
+  border-color: var(--border-accent);
+  color: var(--text-primary);
+}
+
+.tool-btn.active {
+  border-color: var(--accent-gold);
+  color: var(--accent-gold);
+  background: rgba(212, 165, 116, 0.1);
+}
+
+/* ---- Step 4: Piece Placement ---- */
+.placement-layout {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: var(--space-xl);
+}
+
+.pieces-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+.piece-item {
+  padding: var(--space-md);
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  cursor: grab;
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  transition: all var(--transition-fast);
+}
+
+.piece-item:hover {
+  border-color: var(--border-accent);
+  background: var(--bg-glass-hover);
+}
+
+.piece-item:active {
+  cursor: grabbing;
+}
+
+.piece-preview {
+  width: 50px;
+  height: 50px;
+  border-radius: var(--radius-sm);
+  border: 1px dashed var(--border-accent);
+}
+
+.piece-info h4 {
+  font-size: 0.9rem;
+  margin-bottom: 2px;
+}
+
+.piece-info p {
+  font-size: 0.75rem;
+}
+
+/* ---- Step 5: Stitching ---- */
+.stitching-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2xl);
+}
+
+.thread-colors {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: var(--space-md);
+}
+
+.thread-color {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 3px solid transparent;
+  transition: all var(--transition-fast);
+  position: relative;
+}
+
+.thread-color:hover {
+  transform: scale(1.15);
+}
+
+.thread-color.selected {
+  border-color: var(--text-primary);
+  box-shadow: 0 0 15px rgba(212, 165, 116, 0.4);
+}
+
+.width-slider {
+  width: 100%;
+  appearance: none;
+  height: 6px;
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-full);
+  outline: none;
+}
+
+.width-slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--accent-gold);
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(212, 165, 116, 0.4);
+}
+
+.cost-display {
+  padding: var(--space-lg);
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  margin-top: var(--space-lg);
+}
+
+.cost-row {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--space-sm) 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.cost-row:last-child {
+  border-bottom: none;
+  font-weight: 700;
+  color: var(--accent-gold);
+  font-size: 1.1rem;
+  padding-top: var(--space-md);
+}
+
+/* ---- Step 6: Standard Outfits ---- */
+.outfits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--space-lg);
+}
+
+.outfit-card {
+  padding: var(--space-lg);
+  text-align: center;
+  cursor: pointer;
+}
+
+.outfit-card.selected {
+  border-color: var(--accent-gold);
+  box-shadow: var(--shadow-glow-strong);
+}
+
+.outfit-icon {
+  font-size: 3rem;
+  margin-bottom: var(--space-md);
+}
+
+.outfit-name {
+  font-weight: 600;
+  margin-bottom: var(--space-xs);
+}
+
+.sizes-row {
+  display: flex;
+  gap: var(--space-sm);
+  justify-content: center;
+  margin-top: var(--space-md);
+  flex-wrap: wrap;
+}
+
+.size-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-family: var(--font-body);
+  transition: all var(--transition-fast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.size-btn:hover {
+  border-color: var(--border-accent);
+}
+
+.size-btn.selected {
+  background: var(--accent-gold);
+  color: var(--text-dark);
+  border-color: var(--accent-gold);
+}
+
+/* ---- Step 7: Embroidery ---- */
+.embroidery-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2xl);
+}
+
+.embroidery-types {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+}
+
+.embroidery-type {
+  padding: var(--space-lg);
+  text-align: center;
+  cursor: pointer;
+}
+
+.embroidery-type.selected {
+  border-color: var(--accent-gold);
+  box-shadow: var(--shadow-glow);
+}
+
+.upload-area {
+  border: 2px dashed var(--border-accent);
+  border-radius: var(--radius-lg);
+  padding: var(--space-2xl);
+  text-align: center;
+  cursor: pointer;
+  transition: all var(--transition-base);
+}
+
+.upload-area:hover {
+  border-color: var(--accent-gold);
+  background: rgba(212, 165, 116, 0.05);
+}
+
+.upload-icon {
+  font-size: 2.5rem;
+  margin-bottom: var(--space-md);
+}
+
+.placement-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
+}
+
+.placement-option {
+  padding: var(--space-md);
+  text-align: center;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.placement-option.selected {
+  border-color: var(--accent-gold);
+  background: rgba(212, 165, 116, 0.08);
+}
+
+/* ---- Step 8: Pattern & Color ---- */
+.pattern-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: var(--space-md);
+}
+
+.pattern-card {
+  aspect-ratio: 1;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all var(--transition-fast);
+  position: relative;
+  overflow: hidden;
+}
+
+.pattern-card:hover {
+  border-color: var(--border-accent);
+  transform: scale(1.05);
+}
+
+.pattern-card.selected {
+  border-color: var(--accent-gold);
+  box-shadow: var(--shadow-glow);
+}
+
+.pattern-name {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: var(--space-sm);
+  background: rgba(0,0,0,0.7);
+  color: var(--text-primary);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.color-picker-section {
+  margin-top: var(--space-2xl);
+}
+
+.color-swatches {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+
+.color-swatch {
+  aspect-ratio: 1;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all var(--transition-fast);
+}
+
+.color-swatch:hover {
+  transform: scale(1.1);
+  border-color: var(--text-primary);
+}
+
+.color-swatch.selected {
+  border-color: var(--accent-gold);
+  box-shadow: 0 0 12px rgba(212, 165, 116, 0.4);
+}
+
+/* ---- Step 9: Feasibility Check ---- */
+.feasibility-result {
+  text-align: center;
+  padding: var(--space-3xl);
+}
+
+.feasibility-icon {
+  font-size: 5rem;
+  margin-bottom: var(--space-xl);
+}
+
+.feasibility-status {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  margin-bottom: var(--space-md);
+}
+
+.feasibility-status.success {
+  color: var(--success);
+}
+
+.feasibility-status.error {
+  color: var(--error);
+}
+
+.feasibility-details {
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.feasibility-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-md);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.feasibility-check {
+  color: var(--success);
+}
+
+.feasibility-fail {
+  color: var(--error);
+}
+
+/* Summary card */
+.design-summary {
+  padding: var(--space-xl);
+  margin-top: var(--space-xl);
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+}
+
+.summary-item {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--space-sm) 0;
+}
+
+.summary-label {
+  color: var(--text-secondary);
+}
+
+.summary-value {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+@media (max-width: 768px) {
+  .measurements-layout,
+  .cutting-layout,
+  .placement-layout,
+  .stitching-layout,
+  .embroidery-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .measurement-form {
+    grid-template-columns: 1fr;
+  }
+}
