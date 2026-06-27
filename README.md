@@ -188,13 +188,5 @@ Contributions, issues, and feature requests are welcome.
 
 This project is licensed under the MIT License.
 
----
 
-## 👨‍💻 Author
 
-**Dushyant Sharnagat**
-
-Data Science Engineering Student | Web Developer | Community Builder
-
-LinkedIn: https://linkedin.com/in/dushyant-sharnagat
-GitHub: https://github.com/yourusername
